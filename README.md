@@ -11,12 +11,15 @@ Este sitio funciona como presentación profesional y punto de acceso a mis proye
 ## Contenido
 
 - **Sobre mí:** perfil e intereses profesionales.
-- **Servicios y áreas técnicas:** administración y hardening de Linux, redes y seguridad web.
-- **Proyectos destacados:** acceso directo a mis repositorios de laboratorios y writeups.
+- **Competencias:** administración y hardening de Linux, redes y seguridad web.
+- **Proyectos destacados:** Vulnera, homelab, writeups y portfolio de ASIR.
+- **Formación:** ciclos formativos y cursos de seguridad y Linux.
 - **Contacto:** enlaces al correo profesional, LinkedIn y GitHub.
 
 ## Proyectos destacados
 
+- **[Vulnera](https://vulnera-ble.vercel.app/)** · Buscador de vulnerabilidades de EUVD. [Código fuente](https://github.com/seseby/Vulnera).
+- **[ASIR](https://github.com/seseby/ASIR)** · Prácticas y proyectos de sistemas, datos y desarrollo web.
 - **[Writeups de ciberseguridad](https://github.com/seseby/Writeups):** documentación de laboratorios de pentesting, enumeración, análisis de vulnerabilidades y resolución de retos prácticos.
 - **[Homelab de ciberseguridad](https://github.com/seseby/homelab-cybersecurity-portafolio):** prácticas de hardening y defensa en Linux, incluyendo SSH, UFW, Nginx con HTTPS, Fail2ban y copias de seguridad.
 - **[Código de esta web](https://github.com/seseby/seseby.github.io):** archivos fuente del portfolio.
@@ -33,11 +36,14 @@ Este sitio funciona como presentación profesional y punto de acceso a mis proye
 
 ```text
 seseby.github.io/
+├── assets/      # Imágenes de perfil, proyectos y vista previa social
 ├── index.html   # Contenido y estructura de la web
 ├── style.css    # Diseño y estilos
 ├── script.js    # Interacciones y animaciones
 └── README.md    # Documentación del proyecto
 ```
+
+El menú móvil admite la tecla Escape. La terminal muestra ejemplos estáticos y respeta la preferencia de movimiento reducido del navegador.
 
 ## Ejecutar en local
 
