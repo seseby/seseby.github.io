@@ -187,21 +187,35 @@ nav.links a,.ctas a{text-transform:uppercase}
 .track li{white-space:nowrap;font:600 .78rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--sand)}
 .track li::after{content:"//";color:var(--amber);margin:0 1.65rem}
 @keyframes scroll-tech{to{transform:translateX(-50%)}}
-html[data-motion="on"] .track{animation:scroll-tech 34s linear infinite}
-html[data-motion="off"] .track ul[aria-hidden]{display:none}
-html[data-motion="off"] .track{width:100%}
-html[data-motion="off"] .track ul{min-width:0;flex-wrap:wrap;justify-content:center;gap:.8rem 1.5rem;padding:1rem}
-html[data-motion="off"] .track li::after{content:none}
-html[data-motion="off"] :is(.caret,.dot){animation:none}
-.motion-control{margin-left:auto;background:transparent;color:var(--amber);border:1px solid var(--line2);border-radius:.35rem;font:600 .68rem 'JetBrains Mono',monospace;padding:.45rem;cursor:pointer}
-.motion-control:hover{border-color:var(--amber)}
+/* Cuatro comandos de 2,6 s. Cada uno ocupa un cuarto del ciclo. */
+.track{animation:scroll-tech 28s linear infinite}
+.session{display:grid;margin-top:.25rem}
+.frame{grid-area:1/1;min-width:0;visibility:hidden;animation:show-command 10.4s steps(1,end) var(--delay) infinite}
+.typed{display:block;white-space:pre;overflow:hidden;width:0;box-sizing:content-box;border-right:2px solid var(--amber);animation:write-command 10.4s steps(var(--letters),end) var(--delay) infinite}
+.frame .out{opacity:0;animation:show-result 10.4s steps(1,end) var(--delay) infinite}
+@keyframes show-command{0%{visibility:visible}25%,100%{visibility:hidden}}
+@keyframes write-command{0%{width:0}10%,100%{width:calc(var(--letters)*1ch)}}
+@keyframes show-result{0%{opacity:0}10%{opacity:1}25%,100%{opacity:0}}
+.motion-control{position:relative;margin-left:auto;border:1px solid var(--line2);border-radius:.35rem;padding:.45rem;cursor:pointer}
+.motion-control input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.motion-control:focus-within,.motion-control:hover{border-color:var(--amber)}
+.motion-control:focus-within{outline:2px solid var(--amber);outline-offset:3px}
+.term-bar .motion-control span{color:var(--amber);font-size:.68rem;letter-spacing:0;margin:0}
+.motion-control input:checked~.stopped,.motion-control input:not(:checked)~.playing{display:none}
 .term-bar{flex-wrap:wrap}
-.term-bar span{letter-spacing:.06em}
-.typebox{min-height:6.85rem}
-@media(max-width:420px){.term-bar span{display:none}.typebox{min-height:7.8rem}}
+.term-bar>span{letter-spacing:.06em}
+.typebox{min-height:8.1rem}
+@media(max-width:420px){.term-bar>span{display:none}}
+body:has(#motion-switch:not(:checked)) :is(.track,.frame,.typed,.frame .out,.caret,.dot){animation:none}
+body:has(#motion-switch:not(:checked)) .frame:first-child{visibility:visible}
+body:has(#motion-switch:not(:checked)) .typed{width:max-content;border:0}
+body:has(#motion-switch:not(:checked)) .frame .out{opacity:1}
+body:has(#motion-switch:not(:checked)) .track{width:100%}
+body:has(#motion-switch:not(:checked)) .track ul[aria-hidden]{display:none}
+body:has(#motion-switch:not(:checked)) .track ul{min-width:0;flex-wrap:wrap;justify-content:center;gap:.8rem 1.5rem;padding:1rem}
+body:has(#motion-switch:not(:checked)) .track li::after{content:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- html:not([data-motion="on"]) *{animation:none!important;transition:none!important}
- .hero .line > span,.lede,.ctas,.term-card{animation:none!important}
+ .hero .line > span,.lede,.ctas,.term-card,.caret,.dot{animation:none}
+ *{transition:none!important}
 }
-
