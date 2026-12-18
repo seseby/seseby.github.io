@@ -180,8 +180,28 @@ nav.links a,.ctas a{text-transform:uppercase}
  .ctas .btn-p{flex-basis:100%}
  .kv{font-size:.66rem}
 }
+/* Dos listas idénticas para que el desplazamiento sea continuo. */
+.marquee{overflow:hidden;background:var(--term);border-bottom:1px solid var(--line)}
+.track{display:flex;width:max-content}
+.track ul{display:flex;align-items:center;justify-content:space-around;min-width:100vw;list-style:none;padding:1.05rem 0}
+.track li{white-space:nowrap;font:600 .78rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--sand)}
+.track li::after{content:"//";color:var(--amber);margin:0 1.65rem}
+@keyframes scroll-tech{to{transform:translateX(-50%)}}
+html[data-motion="on"] .track{animation:scroll-tech 34s linear infinite}
+html[data-motion="off"] .track ul[aria-hidden]{display:none}
+html[data-motion="off"] .track{width:100%}
+html[data-motion="off"] .track ul{min-width:0;flex-wrap:wrap;justify-content:center;gap:.8rem 1.5rem;padding:1rem}
+html[data-motion="off"] .track li::after{content:none}
+html[data-motion="off"] :is(.caret,.dot){animation:none}
+.motion-control{margin-left:auto;background:transparent;color:var(--amber);border:1px solid var(--line2);border-radius:.35rem;font:600 .68rem 'JetBrains Mono',monospace;padding:.45rem;cursor:pointer}
+.motion-control:hover{border-color:var(--amber)}
+.term-bar{flex-wrap:wrap}
+.term-bar span{letter-spacing:.06em}
+.typebox{min-height:6.85rem}
+@media(max-width:420px){.term-bar span{display:none}.typebox{min-height:7.8rem}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- *,*::before,*::after{animation:none!important;transition:none!important}
+ html:not([data-motion="on"]) *{animation:none!important;transition:none!important}
+ .hero .line > span,.lede,.ctas,.term-card{animation:none!important}
 }
 

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=636a60b">
+<link rel="stylesheet" href="style.css?v=motion-01">
 </head>
 <body>
 <a class="skip" href="#top">Saltar al contenido</a>
@@ -55,7 +55,7 @@
         </div>
       </div>
       <div class="term-card" data-testid="hero-terminal-card">
-        <div class="term-bar"><i class="r"></i><i class="a"></i><i class="g"></i><span>sebas@root — ~/perfil</span></div>
+        <div class="term-bar"><i class="r"></i><i class="a"></i><i class="g"></i><span>sebas@root — ~/perfil</span><button type="button" class="motion-control" hidden>Activar animaciones</button></div>
         <div class="term-body">
           <div class="prof">
             <div class="avatar" data-testid="hero-avatar" style="overflow:hidden"><img src="assets/perfil.jpg" alt="Sebastian Cristea" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(1.16)"></div>
@@ -85,6 +85,12 @@
       <div class="stat"><b>80K+</b><p>Seguidores en mi etapa como creador de contenido</p></div>
     </div>
   </section>
+  <div class="marquee">
+    <div class="track" id="marquee">
+      <ul aria-label="Tecnologías y áreas de trabajo"><li>Linux</li><li>Hardening</li><li>SSH</li><li>UFW</li><li>Fail2ban</li><li>Wazuh</li><li>Nginx</li><li>Nmap</li><li>Burp Suite</li><li>Bash</li><li>SQL</li><li>JavaScript</li><li>Git</li><li>Redes</li></ul>
+      <ul aria-hidden="true"><li>Linux</li><li>Hardening</li><li>SSH</li><li>UFW</li><li>Fail2ban</li><li>Wazuh</li><li>Nginx</li><li>Nmap</li><li>Burp Suite</li><li>Bash</li><li>SQL</li><li>JavaScript</li><li>Git</li><li>Redes</li></ul>
+    </div>
+  </div>
   <section id="proyectos" data-testid="featured-section">
     <div class="wrap">
       <p class="eyebrow">// PROYECTOS</p>
@@ -223,6 +229,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=636a60b" defer></script>
+<script src="script.js?v=motion-01" defer></script>
 </body></html>
 

@@ -24,37 +24,59 @@ document.addEventListener('focusin', event => {
 });
 desktop.addEventListener('change', () => setOpen(false));
 
-// Terminal ilustrativa. Los textos son estáticos y no ejecutan comandos.
+// La terminal solo muestra ejemplos de texto.
 const examples = [
   ['whoami', 'sebastian'],
   ['ls proyectos/', 'vulnera/  homelab/  writeups/  asir/'],
-  ['cat objetivo.txt', 'Soporte IT · Sistemas · Seguridad']
+  ['cat objetivo.txt', 'Soporte IT · Sistemas · Seguridad'],
+  ['ls homelab/', 'ssh/  ufw/  nginx/  fail2ban/  copias/  wazuh/']
 ];
 const command = document.querySelector('#tw-cmd');
 const output = document.querySelector('#tw-out');
+const control = document.querySelector('.motion-control');
+const root = document.documentElement;
+const key = 'portfolio-motion';
+let choice = null;
+try { choice = localStorage.getItem(key); } catch { /* Almacenamiento deshabilitado. */ }
 let timer;
-function animate() {
-  clearTimeout(timer);
-  if (motion.matches || document.hidden) {
-    [command.textContent, output.textContent] = examples[0];
-    return;
-  }
-  let index = 0;
-  let length = 0;
-  function tick() {
-    const [line, result] = examples[index];
-    command.textContent = line.slice(0, ++length);
-    const complete = length === line.length;
-    output.textContent = complete ? result : '';
-    if (complete) {
-      length = 0;
-      index = (index + 1) % examples.length;
-    }
-    timer = setTimeout(tick, complete ? 3000 : 80);
-  }
-  tick();
-}
-motion.addEventListener('change', animate);
-document.addEventListener('visibilitychange', animate);
-animate();
+let index = 0;
+let position = 0;
 
+function tick() {
+  const [line, result] = examples[index];
+  command.textContent = line.slice(0, ++position);
+  const complete = position === line.length;
+  output.textContent = complete ? result : '';
+  if (complete) {
+    position = 0;
+    index = (index + 1) % examples.length;
+  }
+  timer = setTimeout(tick, complete ? 1550 : 85);
+}
+
+function syncAnimations() {
+  clearTimeout(timer);
+  const active = choice === 'on' || (choice !== 'off' && !motion.matches);
+  root.dataset.motion = active ? 'on' : 'off';
+  control.textContent = active ? 'Ⅱ Pausar' : '▶ Activar';
+  const label = active ? 'Pausar animaciones' : 'Activar animaciones';
+  control.setAttribute('aria-label', label);
+  control.title = label;
+  if (!active) {
+    [command.textContent, output.textContent] = examples[0];
+    position = 0;
+    index = 0;
+  } else if (!document.hidden) {
+    tick();
+  }
+}
+
+control.hidden = false;
+control.addEventListener('click', () => {
+  choice = root.dataset.motion === 'on' ? 'off' : 'on';
+  try { localStorage.setItem(key, choice); } catch { /* Preferencia de esta visita. */ }
+  syncAnimations();
+});
+motion.addEventListener('change', syncAnimations);
+document.addEventListener('visibilitychange', syncAnimations);
+syncAnimations();
